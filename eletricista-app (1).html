@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Meu Ajudante ⚡</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* print handled via new tab */
+
+:root{
+  --bg:#0c0e16;--s1:#14172199;--s1s:#141721;--s2:#1c2030;--s3:#232840;
+  --bd:#252c42;--acc:#f5a720;--ac2:#e8841a;
+  --blu:#3d8ef0;--grn:#22c55e;--red:#ef4444;--ylw:#eab308;
+  --tx:#e2e5f0;--t2:#7c84a0;--t3:#3d4560;
+  --ra:14px;--rb:10px;--rc:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--bg);color:var(--tx);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.4;}
+
+/* APP SHELL */
+.app{max-width:430px;margin:0 auto;height:100dvh;height:100vh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;}
+
+/* TOPBAR */
+.topbar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:11px 15px 11px;background:var(--s1s);border-bottom:1px solid var(--bd);}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;}
+.logo-img{width:36px;height:36px;border-radius:10px;border:2.5px solid var(--acc);display:flex;align-items:center;justify-content:center;background:var(--s3);font-size:19px;overflow:hidden;flex-shrink:0;}
+.logo-img img{width:100%;height:100%;object-fit:cover;}
+.logo-tx{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--tx);}
+.logo-tx b{color:var(--acc);}
+.ib{width:36px;height:36px;background:var(--s2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:1px solid var(--bd);transition:background .15s;}
+.ib:active{background:var(--bd);}
+
+/* SCROLL */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+.scroll::-webkit-scrollbar{width:0;}
+.pb{padding-bottom:78px;}
+
+/* PAGES */
+.pg{display:none;animation:fi .2s ease;}
+.pg.on{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* BOTTOM NAV */
+.bnav{flex-shrink:0;display:flex;background:var(--s1s);border-top:1px solid var(--bd);}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 2px 8px;gap:3px;cursor:pointer;color:var(--t3);font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;position:relative;transition:color .15s;}
+.ni.on{color:var(--acc);}
+.ni .ico{font-size:20px;line-height:1;}
+.nbdg{position:absolute;top:6px;right:10px;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:99px;min-width:16px;text-align:center;}
+
+/* HEADINGS */
+.pgtit{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--tx);}
+.stit{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--t3);margin-bottom:10px;}
+
+/* HERO */
+.hero{background:linear-gradient(140deg,var(--s1s) 0%,#10142099 100%);padding:20px 15px 18px;border-bottom:1px solid var(--bd);position:relative;overflow:hidden;}
+.hero::after{content:'⚡';position:absolute;right:-5px;top:-8px;font-size:100px;opacity:.04;pointer-events:none;}
+.hg{font-size:13px;color:var(--t2);margin-bottom:3px;}
+.hn{font-family:'Barlow Condensed',sans-serif;font-size:27px;font-weight:900;margin-bottom:15px;line-height:1.1;}
+.hn b{color:var(--acc);}
+.hbtns{display:flex;gap:9px;}
+.hbtn{flex:1;background:var(--s2);border:1.5px solid var(--bd);border-radius:var(--ra);padding:14px 11px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:border-color .15s;}
+.hbtn:active{border-color:var(--acc);}
+.hbi{font-size:24px;}
+.hbt{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;line-height:1.2;color:var(--tx);}
+.hbs{font-size:12px;color:var(--t2);margin-top:2px;}
+
+/* STATS */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px 14px 0;}
+.sc{background:var(--s1s);border:1px solid var(--bd);border-radius:var(--ra);padding:13px 14px;}
+.sl{font-size:10px;color:var(--t3);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;}
+.sv{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;line-height:1;}
+.sv-y{color:var(--acc);} .sv-g{color:var(--grn);} .sv-b{color:var(--blu);} .sv-r{color:var(--red);}
+.ss{font-size:12px;color:var(--t2);margin-top:3px;}
+
+/* CARDS */
+.card{background:var(--s1s);border-radius:var(--ra);border:1px solid var(--bd);padding:14px;margin-bottom:10px;}
+.crow{display:flex;align-items:center;gap:11px;}
+.ci{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.ci-y{background:rgba(245,167,32,.14);}  .ci-g{background:rgba(34,197,94,.14);}
+.ci-b{background:rgba(61,142,240,.14);}  .ci-r{background:rgba(239,68,68,.14);}
+.cb{flex:1;min-width:0;}
+.ct{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cs{font-size:13px;color:var(--t2);margin-top:2px;}
+.cr2{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.cv{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--acc);}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;}
+.bg-g{background:rgba(34,197,94,.14);color:var(--grn);}
+.bg-y{background:rgba(234,179,8,.14);color:var(--ylw);}
+.bg-r{background:rgba(239,68,68,.14);color:var(--red);}
+.bg-b{background:rgba(61,142,240,.14);color:var(--blu);}
+
+/* ── BOTÕES GRANDES E LEGÍVEIS ── */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 18px;border-radius:var(--ra);font-family:'Barlow',sans-serif;font-size:16px;font-weight:700;border:none;cursor:pointer;width:100%;transition:opacity .15s,transform .1s;line-height:1;}
+.btn:active{opacity:.82;transform:scale(.98);}
+.bpri{background:linear-gradient(135deg,var(--acc),var(--ac2));color:#fff;}
+.bsec{background:var(--s2);color:var(--tx);border:1.5px solid var(--bd);}
+.bgrn{background:var(--grn);color:#fff;}
+.bblu{background:var(--blu);color:#fff;}
+.bred{background:var(--red);color:#fff;}
+.borng{background:#ea580c;color:#fff;}
+/* Botão médio */
+.btn.bmd{padding:13px 16px;font-size:15px;}
+/* Botão pequeno (para listas/headers) */
+.btn.bsm{padding:10px 16px;font-size:14px;font-weight:700;width:auto;border-radius:var(--rb);}
+/* Botão de ação de ícone (dentro de card) */
+.act-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:var(--rb);font-size:13px;font-weight:700;border:1px solid var(--bd);background:var(--s2);color:var(--tx);cursor:pointer;transition:background .15s;}
+.act-btn:active{background:var(--bd);}
+.act-btn.grn{border-color:rgba(34,197,94,.4);color:var(--grn);background:rgba(34,197,94,.08);}
+.act-btn.red{border-color:rgba(239,68,68,.4);color:var(--red);background:rgba(239,68,68,.08);}
+.act-btn.blu{border-color:rgba(61,142,240,.4);color:var(--blu);background:rgba(61,142,240,.08);}
+.act-btn.orng{border-color:rgba(234,88,12,.4);color:#f97316;background:rgba(234,88,12,.08);}
+
+/* FORMS */
+.fg{margin-bottom:13px;}
+.fl{display:block;font-size:12px;font-weight:700;color:var(--t2);margin-bottom:5px;letter-spacing:.3px;text-transform:uppercase;}
+.fi{width:100%;background:var(--s2);border:1.5px solid var(--bd);border-radius:var(--rb);color:var(--tx);font-family:'Barlow',sans-serif;font-size:16px;padding:12px 14px;outline:none;transition:border-color .2s;}
+.fi:focus{border-color:var(--acc);}
+.fi::placeholder{color:var(--t3);}
+select.fi{cursor:pointer;}
+textarea.fi{resize:vertical;min-height:75px;}
+.fr{display:flex;gap:10px;}
+.fr .fg{flex:1;}
+
+/* INPUT COM ÍCONE DE MAPA */
+.fi-wrap{position:relative;}
+.fi-wrap .fi{padding-right:44px;}
+.fi-map-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--s3);border:1px solid var(--bd);border-radius:7px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;transition:background .15s;}
+.fi-map-btn:active{background:var(--acc);}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:500;align-items:flex-end;justify-content:center;}
+.mo.on{display:flex;}
+.modal{background:var(--s1s);border-radius:20px 20px 0 0;padding:20px 16px 34px;width:100%;max-width:430px;max-height:93vh;overflow-y:auto;animation:su .28s cubic-bezier(.25,1,.4,1);}
+@keyframes su{from{transform:translateY(100%)}to{transform:none}}
+.modal::-webkit-scrollbar{width:0;}
+.mh{width:38px;height:5px;background:var(--bd);border-radius:99px;margin:0 auto 18px;}
+.mt{font-family:'Barlow Condensed',sans-serif;font-size:23px;font-weight:800;margin-bottom:17px;color:var(--tx);}
+
+/* QUICK GRID */
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.qbtn{background:var(--s1s);border:1.5px solid var(--bd);border-radius:var(--ra);padding:16px 8px 13px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;text-align:center;transition:border-color .15s;}
+.qbtn:active{border-color:var(--acc);}
+.qi{font-size:24px;}
+.ql{font-size:11px;font-weight:700;color:var(--t2);line-height:1.3;}
+
+/* AGENDA ITEMS */
+.ait{background:var(--s1s);border:1px solid var(--bd);border-left:4px solid var(--acc);border-radius:var(--ra);padding:13px;margin-bottom:9px;display:flex;gap:12px;align-items:flex-start;}
+.ait.tod{border-left-color:var(--grn);}
+.ait.lat{border-left-color:var(--red);}
+.at-h{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;line-height:1;color:var(--tx);}
+.at-p{font-size:11px;color:var(--t3);margin-top:1px;}
+.ain{font-weight:700;font-size:15px;}
+.aid{font-size:13px;color:var(--t2);margin-top:3px;}
+.aim{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+
+/* MATERIAIS */
+.mr{display:flex;align-items:center;gap:9px;background:var(--s2);border-radius:var(--rb);padding:11px 13px;margin-bottom:7px;}
+.mr-n{flex:1;font-size:14px;font-weight:600;}
+.mr-q{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--acc);min-width:28px;text-align:right;}
+.mr-p{font-size:13px;color:var(--t2);min-width:68px;text-align:right;}
+.mr-d{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.25);border-radius:6px;font-size:14px;cursor:pointer;padding:4px 8px;font-weight:700;}
+
+/* CALC */
+.cbox{background:var(--s2);border:2px solid var(--acc);border-radius:var(--ra);padding:16px;margin-top:13px;}
+.clbl{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.cval{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--acc);}
+.crl{display:flex;justify-content:space-between;font-size:13px;color:var(--t2);padding:3px 0;}
+.crl b{color:var(--tx);}
+
+/* CHIPS */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:0 14px 4px;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex-shrink:0;padding:7px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--bd);color:var(--t2);background:var(--s1s);transition:all .15s;}
+.chip.on{border-color:var(--acc);color:var(--acc);background:rgba(245,167,32,.1);}
+
+/* HISTÓRICO */
+.hi{background:var(--s1s);border-radius:var(--ra);border:1px solid var(--bd);border-left:4px solid var(--bd);padding:13px 14px;margin-bottom:9px;}
+.hi.orc{border-left-color:var(--blu);}
+.hi.ag{border-left-color:var(--grn);}
+.hi.rec{border-left-color:var(--ylw);}
+.hi.mat{border-left-color:var(--t2);}
+.hi-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.hi-tp{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);margin-bottom:3px;}
+.hi-nm{font-weight:700;font-size:15px;}
+.hi-sb{font-size:13px;color:var(--t2);margin-top:2px;}
+.hi-vl{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;color:var(--acc);white-space:nowrap;}
+.hi-dt{font-size:11px;color:var(--t3);text-align:right;margin-top:3px;}
+
+/* ALERT */
+.alrt{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.22);border-radius:var(--ra);padding:11px 13px;display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;}
+.alrt-t{font-size:13px;color:var(--tx);line-height:1.4;}
+.alrt-t b{color:var(--red);}
+
+/* DAY LABEL */
+.daylbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--t3);padding:10px 0 5px;}
+
+/* EMPTY */
+.empty{text-align:center;padding:40px 20px;color:var(--t3);}
+.empty .ei{font-size:42px;margin-bottom:10px;}
+.empty .et{font-size:14px;color:var(--t2);line-height:1.5;}
+
+/* LOGO UPLOAD */
+.lua{border:2px dashed var(--bd);border-radius:var(--ra);padding:22px;text-align:center;cursor:pointer;transition:border-color .2s;position:relative;overflow:hidden;}
+.lua:hover{border-color:var(--acc);}
+.lua input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.lp{width:72px;height:72px;border-radius:10px;border:2px solid var(--acc);object-fit:cover;display:block;margin:0 auto 7px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--s1s);border:1.5px solid var(--bd);color:var(--tx);padding:12px 22px;border-radius:99px;font-weight:700;font-size:14px;z-index:9999;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.5);max-width:92vw;overflow:hidden;text-overflow:ellipsis;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* UTILS */
+.sp{padding:14px 14px 0;}
+.spb{padding:0 14px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.dvd{height:1px;background:var(--bd);margin:14px 0;}
+.gap-col{display:flex;flex-direction:column;gap:9px;}
+
+/* WA / EMAIL PREVIEW */
+.wa-msg{background:#0d1b0d;border:1px solid rgba(34,197,94,.3);border-radius:var(--ra);padding:14px;}
+.wa-bubble{background:#22c55e;color:#fff;border-radius:12px 12px 12px 3px;padding:12px 14px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;}
+.em-msg{background:#0a1020;border:1px solid rgba(61,142,240,.3);border-radius:var(--ra);padding:14px;font-size:14px;color:var(--t2);line-height:1.7;white-space:pre-wrap;word-break:break-word;}
+
+/* print via new tab */
+</style>
+</head>
+<body>
+
+<!-- PRINT AREA (invisível, só aparece ao imprimir) -->
+
+
+<div class="app">
+
+<!-- ── TOPBAR ── -->
+<div class="topbar">
+  <div class="logo" onclick="nav('home')">
+    <div class="logo-img" id="topLogo">⚡</div>
+    <div class="logo-tx">Meu <b>Ajudante</b></div>
+  </div>
+  <div class="ib" onclick="openMo('moPerfil')">👤</div>
+</div>
+
+<!-- ── SCROLL ── -->
+<div class="scroll"><div class="pb">
+
+<!-- ════════ HOME ════════ -->
+<div class="pg on" id="pg-home">
+  <div class="hero">
+    <div class="hg">Bem-vindo de volta,</div>
+    <div class="hn" id="heroNm">João <b>Silva ⚡</b></div>
+    <div class="hbtns">
+      <div class="hbtn" onclick="nav('orcamentos');delay(()=>openMo('moOrc'))">
+        <div class="hbi">📋</div>
+        <div><div class="hbt">Novo Orçamento</div><div class="hbs">Criar agora</div></div>
+      </div>
+      <div class="hbtn" onclick="nav('agenda');delay(()=>openMo('moAg'))">
+        <div class="hbi">📅</div>
+        <div><div class="hbt">Agendar Visita</div><div class="hbs">Marcar hora</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sg" id="hStats"></div>
+  <div class="sp" id="hAlrts"></div>
+  <div class="sp">
+    <div class="stit">Ações rápidas</div>
+    <div class="qgrid">
+      <div class="qbtn" onclick="nav('calculadora')"><div class="qi">🧮</div><div class="ql">Calcular Preço</div></div>
+      <div class="qbtn" onclick="nav('materiais')"><div class="qi">📦</div><div class="ql">Materiais</div></div>
+      <div class="qbtn" onclick="nav('orcamentos')"><div class="qi">📋</div><div class="ql">Orçamentos</div></div>
+      <div class="qbtn" onclick="nav('agenda')"><div class="qi">📅</div><div class="ql">Agenda</div></div>
+      <div class="qbtn" onclick="abrirRecibo()"><div class="qi">🧾</div><div class="ql">Gerar Recibo</div></div>
+      <div class="qbtn" onclick="nav('historico')"><div class="qi">📊</div><div class="ql">Histórico</div></div>
+    </div>
+  </div>
+  <div class="sp">
+    <div class="stit">Próximos compromissos</div>
+    <div id="hAgList"></div>
+  </div>
+  <div style="height:6px"></div>
+</div>
+
+<!-- ════════ ORÇAMENTOS ════════ -->
+<div class="pg" id="pg-orcamentos">
+  <div class="sp" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;">
+    <div class="pgtit">Orçamentos</div>
+    <button class="btn bpri bsm" onclick="openMo('moOrc')">＋ Novo</button>
+  </div>
+  <div class="chips" id="orcChips">
+    <div class="chip on" onclick="filtOrc('todos',this)">Todos</div>
+    <div class="chip" onclick="filtOrc('pendente',this)">Pendentes</div>
+    <div class="chip" onclick="filtOrc('aprovado',this)">Aprovados</div>
+    <div class="chip" onclick="filtOrc('recusado',this)">Recusados</div>
+  </div>
+  <div class="sp" id="orcList" style="padding-top:11px;">
+    <div class="empty"><div class="ei">📋</div><div class="et">Nenhum orçamento ainda.<br><b>Toque em ＋ Novo</b> para começar.</div></div>
+  </div>
+</div>
+
+<!-- ════════ CALCULADORA ════════ -->
+<div class="pg" id="pg-calculadora">
+  <div class="sp" style="padding-bottom:4px;">
+    <div class="pgtit">🧮 Calculadora</div>
+    <div style="font-size:13px;color:var(--t2);margin-top:3px;">Estime o preço sem prejuízo</div>
+  </div>
+  <div class="sp">
+    <div class="fg"><label class="fl">Tipo de serviço</label>
+      <select class="fi" id="cTp" onchange="calcP()">
+        <option value="">Selecione...</option>
+        <option>Instalação de tomadas</option><option>Troca de disjuntores</option>
+        <option>Instalação de chuveiro</option><option>Instalação de ar-condicionado</option>
+        <option>Instalação de ventilador</option><option>Iluminação / lâmpadas</option>
+        <option>Quadro de distribuição</option><option>Revisão elétrica geral</option>
+        <option>SPDA / Para-raios</option><option>Projeto elétrico</option>
+      </select>
+    </div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Horas estimadas</label><input class="fi" type="number" id="cH" placeholder="Ex: 3" oninput="calcP()" min="0" step=".5"></div>
+      <div class="fg"><label class="fl">Ajudantes</label><input class="fi" type="number" id="cAj" value="0" oninput="calcP()" min="0"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Custo materiais (R$)</label><input class="fi" type="number" id="cMt" placeholder="0,00" oninput="calcP()" min="0"></div>
+      <div class="fg"><label class="fl">Deslocamento (km)</label><input class="fi" type="number" id="cKm" placeholder="0" oninput="calcP()" min="0"></div>
+    </div>
+    <div class="fg">
+      <label class="fl">Lucro — <span id="cLv" style="color:var(--acc)">30%</span></label>
+      <input class="fi" type="range" id="cLr" min="10" max="60" value="30" oninput="calcP();$('cLv').textContent=this.value+'%'" style="padding:6px 0;background:transparent;border:none;cursor:pointer;">
+    </div>
+    <div id="calcBox" style="display:none;">
+      <div class="cbox">
+        <div class="clbl">💰 Valor sugerido</div>
+        <div class="cval" id="calcV">R$ 0,00</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:3px;" id="calcD"></div>
+        <div style="margin-top:14px;" class="g2">
+          <button class="btn bsec bmd" onclick="calcParaOrc()">📋 Criar orçamento</button>
+          <button class="btn bpri bmd" onclick="calcParaOrc()">✅ Usar valor</button>
+        </div>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+</div>
+
+<!-- ════════ AGENDA ════════ -->
+<div class="pg" id="pg-agenda">
+  <div class="sp" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;">
+    <div class="pgtit">📅 Agenda</div>
+    <button class="btn bpri bsm" onclick="openMo('moAg')">＋ Agendar</button>
+  </div>
+  <div class="spb" id="agList">
+    <div class="empty"><div class="ei">📅</div><div class="et">Nenhum compromisso.<br><b>Toque em ＋ Agendar</b> para marcar.</div></div>
+  </div>
+</div>
+
+<!-- ════════ MATERIAIS ════════ -->
+<div class="pg" id="pg-materiais">
+  <div class="sp" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;">
+    <div class="pgtit">📦 Materiais</div>
+    <button class="btn bpri bsm" onclick="openMo('moMat')">＋ Adicionar</button>
+  </div>
+  <div class="spb">
+    <div class="stit">Lista atual</div>
+    <div id="matList"></div>
+    <div id="matTB" style="display:none;background:var(--s2);border-radius:var(--ra);padding:13px;margin:3px 0 11px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:var(--t2);font-size:14px;font-weight:600;">Total dos materiais</span>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--acc);" id="matTV">R$ 0,00</span>
+      </div>
+    </div>
+    <div id="matActs" style="display:none;" class="g2" style="margin-bottom:14px;">
+      <button class="btn bsec bmd" onclick="impMat()">🖨️ Imprimir / PDF</button>
+      <button class="btn bgrn bmd" onclick="waListaMat()">📱 Enviar WhatsApp</button>
+    </div>
+    <div class="dvd"></div>
+    <div class="stit">Adicionar rápido</div>
+    <div class="g2" style="padding-bottom:15px;">
+      <div class="card" style="cursor:pointer;padding:12px;" onclick="addMR('Tomada 2P+T 10A',1,12.5)"><div style="font-size:18px;margin-bottom:3px;">🔌</div><div style="font-size:13px;font-weight:700;">Tomada 2P+T</div><div style="font-size:12px;color:var(--t2);">~R$ 12,50/un</div></div>
+      <div class="card" style="cursor:pointer;padding:12px;" onclick="addMR('Disjuntor 20A',1,18)"><div style="font-size:18px;margin-bottom:3px;">⚡</div><div style="font-size:13px;font-weight:700;">Disjuntor 20A</div><div style="font-size:12px;color:var(--t2);">~R$ 18,00/un</div></div>
+      <div class="card" style="cursor:pointer;padding:12px;" onclick="addMR('Interruptor simples',1,12)"><div style="font-size:18px;margin-bottom:3px;">🔘</div><div style="font-size:13px;font-weight:700;">Interruptor</div><div style="font-size:12px;color:var(--t2);">~R$ 12,00/un</div></div>
+      <div class="card" style="cursor:pointer;padding:12px;" onclick="addMR('Cabo flexível 2,5mm',1,2.9)"><div style="font-size:18px;margin-bottom:3px;">🔴</div><div style="font-size:13px;font-weight:700;">Cabo 2,5mm/m</div><div style="font-size:12px;color:var(--t2);">~R$ 2,90/m</div></div>
+      <div class="card" style="cursor:pointer;padding:12px;" onclick="addMR('Fita isolante',1,4.5)"><div style="font-size:18px;margin-bottom:3px;">🟡</div><div style="font-size:13px;font-weight:700;">Fita isolante</div><div style="font-size:12px;color:var(--t2);">~R$ 4,50/un</div></div>
+      <div class="card" style="cursor:pointer;padding:12px;" onclick="addMR('Conduíte 3/4 (m)',1,2.4)"><div style="font-size:18px;margin-bottom:3px;">⚪</div><div style="font-size:13px;font-weight:700;">Conduíte 3/4</div><div style="font-size:12px;color:var(--t2);">~R$ 2,40/m</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ HISTÓRICO ════════ -->
+<div class="pg" id="pg-historico">
+  <div class="sp" style="padding-bottom:10px;">
+    <div class="pgtit">📊 Histórico</div>
+    <div style="font-size:14px;color:var(--t2);margin-top:3px;">Todos os serviços e movimentações</div>
+  </div>
+  <div class="chips" id="histChips">
+    <div class="chip on" onclick="filtHist('todos',this)">Tudo</div>
+    <div class="chip" onclick="filtHist('orc',this)">Orçamentos</div>
+    <div class="chip" onclick="filtHist('ag',this)">Agenda</div>
+    <div class="chip" onclick="filtHist('rec',this)">Recibos</div>
+    <div class="chip" onclick="filtHist('mat',this)">Materiais</div>
+  </div>
+  <div class="sp" id="histList" style="padding-top:11px;">
+    <div class="empty"><div class="ei">📊</div><div class="et">Nenhuma movimentação ainda.<br>Orçamentos, agendas e recibos<br>aparecerão aqui automaticamente.</div></div>
+  </div>
+</div>
+
+</div></div><!-- /pb /scroll -->
+
+<!-- ── BOTTOM NAV ── -->
+<div class="bnav">
+  <div class="ni on" id="nav-home" onclick="nav('home')"><div class="ico">🏠</div>Início</div>
+  <div class="ni" id="nav-orcamentos" onclick="nav('orcamentos')"><div class="ico">📋</div>Orçamentos<div class="nbdg" id="orcBdg" style="display:none">0</div></div>
+  <div class="ni" id="nav-agenda" onclick="nav('agenda')"><div class="ico">📅</div>Agenda</div>
+  <div class="ni" id="nav-materiais" onclick="nav('materiais')"><div class="ico">📦</div>Materiais</div>
+  <div class="ni" id="nav-historico" onclick="nav('historico')"><div class="ico">📊</div>Histórico</div>
+</div>
+</div><!-- /app -->
+
+<!-- ════════════ MODALS ════════════ -->
+
+<!-- Novo Orçamento -->
+<div class="mo" id="moOrc">
+<div class="modal">
+  <div class="mh"></div>
+  <div class="mt">📋 Novo Orçamento</div>
+  <div class="fg"><label class="fl">Nome do cliente *</label><input class="fi" id="oNm" placeholder="Ex: José da Silva"></div>
+  <div class="fg"><label class="fl">WhatsApp</label><input class="fi" id="oWA" type="tel" placeholder="(00) 9 0000-0000"></div>
+  <div class="fg"><label class="fl">E-mail</label><input class="fi" id="oEM" type="email" placeholder="cliente@email.com"></div>
+  <div class="fg">
+    <label class="fl">Endereço</label>
+    <div class="fi-wrap">
+      <input class="fi" id="oEnd" placeholder="Rua, número, bairro, cidade">
+      <div class="fi-map-btn" onclick="abrirMapa('oEnd')" title="Abrir no Google Maps">📍</div>
+    </div>
+  </div>
+  <div class="fg"><label class="fl">Serviço</label>
+    <select class="fi" id="oSrv">
+      <option>Instalação de tomadas</option><option>Troca de disjuntores</option>
+      <option>Instalação de chuveiro</option><option>Instalação de ar-condicionado</option>
+      <option>Revisão elétrica geral</option><option>Projeto elétrico</option>
+      <option>SPDA / Para-raios</option><option>Iluminação LED</option>
+      <option>Quadro de distribuição</option><option>Outro</option>
+    </select>
+  </div>
+  <div class="fg"><label class="fl">Descrição</label><textarea class="fi" id="oDesc" placeholder="Descreva o que será feito..."></textarea></div>
+  <div class="fr">
+    <div class="fg"><label class="fl">Valor total (R$) *</label><input class="fi" id="oVal" type="number" placeholder="0,00" min="0"></div>
+    <div class="fg"><label class="fl">Validade (dias)</label><input class="fi" id="oVld" type="number" value="7" min="1"></div>
+  </div>
+  <div class="fg"><label class="fl">Status</label>
+    <select class="fi" id="oSts">
+      <option value="pendente">Pendente</option>
+      <option value="aprovado">Aprovado</option>
+      <option value="recusado">Recusado</option>
+    </select>
+  </div>
+  <div class="dvd"></div>
+  <div class="gap-col">
+    <button class="btn bpri" onclick="salvarOrcImprimir()">🖨️ Salvar e gerar PDF / Imprimir</button>
+    <button class="btn bgrn" onclick="salvarOrc('wa')">📱 Salvar e enviar no WhatsApp</button>
+    <button class="btn bblu" onclick="salvarOrc('em')">📧 Salvar e enviar por E-mail</button>
+    <button class="btn bsec bmd" onclick="salvarOrc()">💾 Só salvar</button>
+    <button class="btn bred bmd" onclick="closeMo('moOrc')">✕ Cancelar</button>
+  </div>
+</div>
+</div>
+
+<!-- Ver Orçamento -->
+<div class="mo" id="moVerOrc">
+<div class="modal">
+  <div class="mh"></div>
+  <div class="mt" id="voTit">Orçamento</div>
+  <div id="voBody"></div>
+  <div class="dvd"></div>
+  <div class="gap-col">
+    <button class="btn bpri" id="voImpr">🖨️ Imprimir / Gerar PDF</button>
+    <button class="btn bgrn" id="voWA">📱 Enviar no WhatsApp</button>
+    <button class="btn bblu" id="voEM">📧 Enviar por E-mail</button>
+    <button class="btn bsec bmd" onclick="closeMo('moVerOrc')">Fechar</button>
+  </div>
+</div>
+</div>
+
+<!-- Novo Agendamento -->
+<div class="mo" id="moAg">
+<div class="modal">
+  <div class="mh"></div>
+  <div class="mt">📅 Novo Agendamento</div>
+  <div class="fg"><label class="fl">Cliente *</label><input class="fi" id="aNm" placeholder="Nome do cliente"></div>
+  <div class="fg"><label class="fl">WhatsApp</label><input class="fi" id="aWA" type="tel" placeholder="(00) 9 0000-0000"></div>
+  <div class="fg"><label class="fl">E-mail</label><input class="fi" id="aEM" type="email" placeholder="cliente@email.com"></div>
+  <div class="fr">
+    <div class="fg"><label class="fl">Data *</label><input class="fi" id="aDt" type="date"></div>
+    <div class="fg"><label class="fl">Horário *</label><input class="fi" id="aHr" type="time" value="09:00"></div>
+  </div>
+  <div class="fg">
+    <label class="fl">Endereço</label>
+    <div class="fi-wrap">
+      <input class="fi" id="aEnd" placeholder="Rua, número, bairro, cidade">
+      <div class="fi-map-btn" onclick="abrirMapa('aEnd')" title="Abrir no Google Maps">📍</div>
+    </div>
+  </div>
+  <div class="fg"><label class="fl">Serviço / Observações</label><textarea class="fi" id="aObs" placeholder="Ex: Instalar tomadas na cozinha..."></textarea></div>
+  <div class="fg"><label class="fl">Valor combinado (R$)</label><input class="fi" id="aVal" type="number" placeholder="0,00" min="0"></div>
+  <div class="fg"><label class="fl">Status</label>
+    <select class="fi" id="aSts">
+      <option value="confirmado">Confirmado</option>
+      <option value="aguardando">Aguardando confirmação</option>
+    </select>
+  </div>
+  <div class="dvd"></div>
+  <div class="gap-col">
+    <button class="btn bpri" onclick="salvarAg()">✅ Agendar</button>
+    <button class="btn bgrn" onclick="salvarAg('wa')">📱 Agendar e avisar no WhatsApp</button>
+    <button class="btn bblu" onclick="salvarAg('em')">📧 Agendar e avisar por E-mail</button>
+    <button class="btn bred bmd" onclick="closeMo('moAg')">✕ Cancelar</button>
+  </div>
+</div>
+</div>
+
+<!-- Add Material -->
+<div class="mo" id="moMat">
+<div class="modal">
+  <div class="mh"></div>
+  <div class="mt">📦 Adicionar Material</div>
+  <div class="fg"><label class="fl">Nome do material *</label><input class="fi" id="mNm" placeholder="Ex: Cabo flexível 2,5mm"></div>
+  <div class="fr">
+    <div class="fg"><label class="fl">Quantidade</label><input class="fi" id="mQt" type="number" value="1" min="1"></div>
+    <div class="fg"><label class="fl">Preço unit. (R$)</label><input class="fi" id="mPr" type="number" placeholder="0,00" step="0.01" min="0"></div>
+  </div>
+  <div class="g2" style="margin-top:5px;">
+    <button class="btn bsec bmd" onclick="closeMo('moMat')">Cancelar</button>
+    <button class="btn bpri bmd" onclick="addMat()">➕ Adicionar</button>
+  </div>
+</div>
+</div>
+
+<!-- Recibo -->
+<div class="mo" id="moRec">
+<div class="modal">
+  <div class="mh"></div>
+  <div class="mt">🧾 Gerar Recibo</div>
+  <div class="fg"><label class="fl">Cliente *</label><input class="fi" id="rNm" placeholder="Nome do cliente"></div>
+  <div class="fg"><label class="fl">WhatsApp do cliente</label><input class="fi" id="rWA" type="tel" placeholder="(00) 9 0000-0000"></div>
+  <div class="fg"><label class="fl">E-mail do cliente</label><input class="fi" id="rEM" type="email" placeholder="cliente@email.com"></div>
+  <div class="fg"><label class="fl">Serviço realizado *</label><textarea class="fi" id="rSrv" placeholder="Ex: Instalação de 5 tomadas na sala e cozinha..."></textarea></div>
+  <div class="fr">
+    <div class="fg"><label class="fl">Valor recebido (R$) *</label><input class="fi" id="rVal" type="number" placeholder="0,00" min="0"></div>
+    <div class="fg"><label class="fl">Data</label><input class="fi" id="rDt" type="date"></div>
+  </div>
+  <div class="fg"><label class="fl">Forma de pagamento</label>
+    <select class="fi" id="rPg">
+      <option>PIX</option><option>Dinheiro</option><option>Cartão crédito</option><option>Cartão débito</option><option>Transferência</option>
+    </select>
+  </div>
+  <div class="dvd"></div>
+  <div class="gap-col">
+    <button class="btn bpri" onclick="impRecibo()">🖨️ Gerar Recibo — Imprimir / PDF</button>
+    <button class="btn bgrn" onclick="waRecibo()">📱 Enviar recibo no WhatsApp</button>
+    <button class="btn bblu" onclick="emRecibo()">📧 Enviar recibo por E-mail</button>
+    <button class="btn bred bmd" onclick="closeMo('moRec')">✕ Cancelar</button>
+  </div>
+</div>
+</div>
+
+<!-- Perfil -->
+<div class="mo" id="moPerfil">
+<div class="modal">
+  <div class="mh"></div>
+  <div class="mt">⚙️ Meu Perfil</div>
+  <div class="fg">
+    <label class="fl">Logo da empresa</label>
+    <div class="lua" id="luaArea">
+      <input type="file" accept="image/*" id="logoInput" onchange="carregarLogo(event)">
+      <div id="luaBody">
+        <div style="font-size:30px;margin-bottom:7px;">🖼️</div>
+        <div style="font-size:14px;color:var(--t2);font-weight:600;">Toque para enviar sua logo</div>
+        <div style="font-size:12px;color:var(--t3);margin-top:3px;">PNG ou JPG — máx. 2MB</div>
+      </div>
+    </div>
+  </div>
+  <div class="fg"><label class="fl">Nome / Empresa</label><input class="fi" id="pNm" value="João Silva"></div>
+  <div class="fg"><label class="fl">CPF / CNPJ</label><input class="fi" id="pDoc" placeholder="000.000.000-00"></div>
+  <div class="fg"><label class="fl">Registro CREA / CFT</label><input class="fi" id="pCrea" placeholder="CREA-SP 000000"></div>
+  <div class="fg"><label class="fl">WhatsApp</label><input class="fi" id="pWA" type="tel" value="(17) 9 9999-9999"></div>
+  <div class="fg"><label class="fl">E-mail</label><input class="fi" id="pEM" type="email" value="joao@email.com"></div>
+  <div class="fr">
+    <div class="fg"><label class="fl">Valor/hora (R$)</label><input class="fi" id="pH" type="number" value="80"></div>
+    <div class="fg"><label class="fl">Custo/km (R$)</label><input class="fi" id="pKm" type="number" value="1.20" step=".10"></div>
+  </div>
+  <div class="fg"><label class="fl">Chave PIX</label><input class="fi" id="pPix" placeholder="CPF, CNPJ, e-mail ou aleatória"></div>
+  <button class="btn bpri" style="margin-top:4px;" onclick="salvarPerfil()">💾 Salvar perfil</button>
+</div>
+</div>
+
+<!-- WhatsApp -->
+<div class="mo" id="moWA">
+<div class="modal">
+  <div class="mh"></div>
+  <div class="mt">📱 Enviar no WhatsApp</div>
+  <div class="fg"><label class="fl">Número do WhatsApp (com DDD)</label><input class="fi" id="waNum" type="tel" placeholder="(00) 9 0000-0000" oninput="prevWA()"></div>
+  <div class="fg">
+    <label class="fl">Mensagem (edite se quiser)</label>
+    <textarea class="fi" id="waTxt" style="min-height:130px;" oninput="prevWA()"></textarea>
+  </div>
+  <div class="fg">
+    <div style="font-size:11px;font-weight:700;color:#22c55e;margin-bottom:7px;letter-spacing:.5px;">📱 PRÉVIA DA MENSAGEM</div>
+    <div class="wa-msg"><div id="waPrev" class="wa-bubble"></div></div>
+  </div>
+  <div class="gap-col">
+    <button class="btn bgrn" onclick="enviarWA()">📱 Abrir WhatsApp e enviar</button>
+    <button class="btn bsec bmd" onclick="closeMo('moWA')">Cancelar</button>
+  </div>
+  <div style="margin-top:8px;font-size:12px;color:var(--t3);text-align:center;">O WhatsApp abrirá com a mensagem pronta. Basta tocar em Enviar.</div>
+</div>
+</div>
+
+<!-- E-mail -->
+<div class="mo" id="moEM">
+<div class="modal">
+  <div class="mh"></div>
+  <div class="mt">📧 Enviar por E-mail</div>
+  <div class="fg"><label class="fl">E-mail do cliente</label><input class="fi" id="emAddr" type="email" placeholder="cliente@email.com" oninput="prevEM()"></div>
+  <div class="fg"><label class="fl">Assunto</label><input class="fi" id="emSub" placeholder="Orçamento de serviços elétricos" oninput="prevEM()"></div>
+  <div class="fg">
+    <label class="fl">Mensagem (edite se quiser)</label>
+    <textarea class="fi" id="emTxt" style="min-height:130px;" oninput="prevEM()"></textarea>
+  </div>
+  <div class="fg">
+    <div style="font-size:11px;font-weight:700;color:#3d8ef0;margin-bottom:7px;letter-spacing:.5px;">📧 PRÉVIA DO E-MAIL</div>
+    <div class="em-msg" id="emPrev"></div>
+  </div>
+  <div class="gap-col">
+    <button class="btn bblu" onclick="enviarEM()">📧 Abrir aplicativo de e-mail</button>
+    <button class="btn bsec bmd" onclick="closeMo('moEM')">Cancelar</button>
+  </div>
+  <div style="margin-top:8px;font-size:12px;color:var(--t3);text-align:center;">Abrirá o Gmail / app de e-mail com a mensagem pronta.</div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastEl"></div>
+
+<!-- ════════════════════ JS ════════════════════ -->
+<script>
+/* ── DATA ── */
+const D={orcs:[],agenda:[],mats:[],recibos:[],hist:[],perfil:{nm:'João Silva',doc:'',crea:'',wa:'(17) 9 9999-9999',em:'joao@email.com',h:80,km:1.20,pix:'',logo:null}};
+let _cv=0;
+
+/* ── UTILS ── */
+const $=id=>document.getElementById(id);
+const gv=id=>{const e=$(id);return e?e.value.trim():''};
+const td=()=>{const d=new Date();return`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;};
+const p2=n=>String(n).padStart(2,'0');
+const fd=s=>{if(!s)return'—';const[y,m,d]=s.split('-');return`${d}/${m}/${y}`;};
+const fdL=s=>{if(!s)return'—';return new Date(s+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}).replace(/^\w/,c=>c.toUpperCase());};
+const fm=v=>parseFloat(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dias=s=>{if(!s)return 0;return Math.floor((new Date()-new Date(s+'T12:00'))/864e5);};
+const delay=fn=>setTimeout(fn,90);
+const limNum=n=>n.replace(/\D/g,'');
+const addH=item=>{D.hist.unshift({...item,hid:Date.now()});if(D.hist.length>300)D.hist=D.hist.slice(0,300);};
+
+/* ── GOOGLE MAPS ── */
+function abrirMapa(inputId){
+  const end=gv(inputId);
+  if(!end){toast('⚠️ Digite o endereço primeiro!');return;}
+  const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(end)}`;
+  window.open(url,'_blank');
+}
+
+/* ── NAV ── */
+function nav(p){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));
+  $('pg-'+p).classList.add('on');
+  const ni=$('nav-'+p);if(ni)ni.classList.add('on');
+  document.querySelector('.scroll').scrollTop=0;
+  if(p==='home')rHome();
+  if(p==='orcamentos')rOrcs();
+  if(p==='agenda')rAg();
+  if(p==='materiais')rMats();
+  if(p==='historico')rHist();
+}
+function openMo(id){$(id).classList.add('on');}
+function closeMo(id){$(id).classList.remove('on');}
+document.querySelectorAll('.mo').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on');}));
+
+/* ── TOAST ── */
+function toast(msg,c){
+  const t=$('toastEl');t.textContent=msg;
+  t.style.borderColor=c||'var(--bd)';
+  t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800);
+}
+
+/* ── HOME ── */
+function rHome(){
+  const hj=td();
+  const pen=D.orcs.filter(o=>o.st==='pendente').length;
+  const apv=D.orcs.filter(o=>o.st==='aprovado');
+  const fat=apv.reduce((a,o)=>a+o.val,0);
+  const chj=D.agenda.filter(a=>a.dt===hj).length;
+  const nm=gv('pNm')||D.perfil.nm;
+  const pts=nm.split(' ');
+  $('heroNm').innerHTML=`${pts[0]} <b>${pts.slice(1).join(' ')||'⚡'}</b>`;
+  $('hStats').innerHTML=`
+    <div class="sc"><div class="sl">Faturamento</div><div class="sv sv-g">R$ ${fm(fat)}</div><div class="ss">${apv.length} aprovado(s)</div></div>
+    <div class="sc"><div class="sl">Orçamentos</div><div class="sv sv-y">${D.orcs.length}</div><div class="ss">${pen} pendente(s)</div></div>
+    <div class="sc"><div class="sl">Hoje</div><div class="sv sv-b">${chj}</div><div class="ss">compromisso(s)</div></div>
+    <div class="sc"><div class="sl">Recibos</div><div class="sv sv-g">${D.recibos.length}</div><div class="ss">emitidos</div></div>
+  `;
+  const atr=D.orcs.filter(o=>o.st==='pendente'&&dias(o.dt)>5);
+  $('hAlrts').innerHTML=atr.map(o=>`<div class="alrt"><span style="font-size:18px">⚠️</span><div class="alrt-t"><b>Atrasado:</b> Orçamento de ${o.cli} — ${dias(o.dt)} dias sem resposta.</div></div>`).join('');
+  const prox=D.agenda.filter(a=>a.dt>=hj).sort((a,b)=>a.dt.localeCompare(b.dt)||a.hr.localeCompare(b.hr)).slice(0,3);
+  $('hAgList').innerHTML=prox.length?prox.map(a=>agItem(a,a.dt===hj)).join(''):`<div class="empty" style="padding:16px 0"><div class="et">Nenhum compromisso agendado.</div></div>`;
+  const bdg=$('orcBdg');
+  if(pen>0){bdg.textContent=pen;bdg.style.display='';}else bdg.style.display='none';
+}
+
+/* ── ORÇAMENTOS ── */
+function salvarOrc(env){
+  const cli=gv('oNm'),val=parseFloat(gv('oVal'));
+  if(!cli){toast('⚠️ Informe o nome do cliente!');return;}
+  if(!val||val<=0){toast('⚠️ Informe o valor!');return;}
+  const o={id:Date.now(),cli,wa:gv('oWA'),em:gv('oEM'),end:gv('oEnd'),srv:gv('oSrv'),desc:gv('oDesc'),val,vld:gv('oVld')||7,st:gv('oSts')||'pendente',dt:td(),dtFmt:fd(td())};
+  D.orcs.unshift(o);
+  addH({tipo:'orc',id:o.id,titulo:`Orçamento — ${o.cli}`,sub:`${o.srv} · ${o.dtFmt}`,val:o.val,st:o.st,dt:td()});
+  closeMo('moOrc');limpOrc();rOrcs();rHome();
+  if(env==='wa')delay(()=>abrirWA(o.wa,msgWAOrc(o)));
+  else if(env==='em')delay(()=>abrirEM(o.em,`Orçamento — ${o.cli}`,msgEMOrc(o)));
+  else toast(`✅ Orçamento de ${o.cli} salvo!`,'var(--grn)');
+}
+
+function salvarOrcImprimir(){
+  const cli=gv('oNm'),val=parseFloat(gv('oVal'));
+  if(!cli){toast('⚠️ Informe o nome do cliente!');return;}
+  if(!val||val<=0){toast('⚠️ Informe o valor!');return;}
+  const o={id:Date.now(),cli,wa:gv('oWA'),em:gv('oEM'),end:gv('oEnd'),srv:gv('oSrv'),desc:gv('oDesc'),val,vld:gv('oVld')||7,st:gv('oSts')||'pendente',dt:td(),dtFmt:fd(td())};
+  D.orcs.unshift(o);
+  addH({tipo:'orc',id:o.id,titulo:`Orçamento — ${o.cli}`,sub:`${o.srv} · ${o.dtFmt}`,val:o.val,dt:td()});
+  closeMo('moOrc');limpOrc();rOrcs();rHome();
+  setTimeout(()=>impOrc(o),350);
+}
+
+function limpOrc(){['oNm','oWA','oEM','oEnd','oDesc','oVal'].forEach(id=>$(id).value='');$('oVld').value='7';$('oSts').value='pendente';}
+
+function rOrcs(){
+  const el=$('orcList');
+  if(!D.orcs.length){el.innerHTML='<div class="empty"><div class="ei">📋</div><div class="et">Nenhum orçamento ainda.<br><b>Toque em ＋ Novo</b> para começar.</div></div>';return;}
+  const cn=$('orcChips').children;
+  cn[0].textContent=`Todos (${D.orcs.length})`;
+  cn[1].textContent=`Pendentes (${D.orcs.filter(o=>o.st==='pendente').length})`;
+  cn[2].textContent=`Aprovados (${D.orcs.filter(o=>o.st==='aprovado').length})`;
+  cn[3].textContent=`Recusados (${D.orcs.filter(o=>o.st==='recusado').length})`;
+  el.innerHTML=D.orcs.map(o=>{
+    const icons={aprovado:'✅',pendente:'⏳',recusado:'❌'};
+    const ci={aprovado:'ci-g',pendente:'ci-y',recusado:'ci-r'};
+    const bc={aprovado:'bg-g',pendente:'bg-y',recusado:'bg-r'};
+    return`<div class="card orc-c" data-st="${o.st}">
+      <div class="crow">
+        <div class="ci ${ci[o.st]}">${icons[o.st]}</div>
+        <div class="cb">
+          <div class="ct">${o.cli}</div>
+          <div class="cs">${o.srv}</div>
+          <div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="bdg ${bc[o.st]}">${o.st}</span>
+            <span style="font-size:12px;color:var(--t3)">${o.dtFmt}</span>
+          </div>
+        </div>
+        <div class="cr2">
+          <div class="cv">R$ ${fm(o.val)}</div>
+          <div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap;justify-content:flex-end;">
+            <span class="act-btn" onclick="verOrc(${o.id})">📄 Ver</span>
+            <span class="act-btn grn" onclick="abrirWA('${o.wa}',msgWAOrc(D.orcs.find(x=>x.id==${o.id})))">📱</span>
+            <span class="act-btn red" onclick="delOrc(${o.id})">🗑️</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filtOrc(st,el){
+  document.querySelectorAll('#orcChips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.orc-c').forEach(c=>{c.style.display=(st==='todos'||c.dataset.st===st)?'':'none';});
+}
+
+function verOrc(id){
+  const o=D.orcs.find(x=>x.id===id);if(!o)return;
+  $('voTit').textContent=`📋 ${o.cli}`;
+  $('voBody').innerHTML=`
+    <div style="background:var(--s2);border-radius:var(--ra);padding:14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:9px;">
+        <div><div style="font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">CLIENTE</div><div style="font-weight:700;font-size:16px;margin-top:2px;">${o.cli}</div></div>
+        <div style="text-align:right"><div style="font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">DATA</div><div style="margin-top:2px;">${o.dtFmt}</div></div>
+      </div>
+      ${o.end?`<div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;"><div style="flex:1"><div style="font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">ENDEREÇO</div><div style="font-size:14px;margin-top:2px;">${o.end}</div></div><button class="act-btn orng" onclick="abrirMapa2('${o.end.replace(/'/g,'')}')" style="flex-shrink:0">📍 Maps</button></div>`:''}
+      <div style="margin-bottom:8px;"><div style="font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">SERVIÇO</div><div style="font-size:15px;margin-top:2px;">${o.srv}</div></div>
+      ${o.desc?`<div style="margin-bottom:8px;"><div style="font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">DESCRIÇÃO</div><div style="font-size:14px;color:var(--t2);margin-top:2px;">${o.desc}</div></div>`:''}
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--bd);padding-top:10px;margin-top:8px;">
+        <div><div style="font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">STATUS</div>
+          <span class="bdg ${o.st==='aprovado'?'bg-g':o.st==='recusado'?'bg-r':'bg-y'}" style="margin-top:4px;display:inline-flex;">${o.st}</span>
+        </div>
+        <div style="text-align:right"><div style="font-size:11px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">VALOR</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--acc);margin-top:2px;">R$ ${fm(o.val)}</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">
+      <button class="act-btn grn" style="flex:1;justify-content:center;padding:10px;" onclick="mudaSt(${id},'aprovado')">✅ Aprovado</button>
+      <button class="act-btn" style="flex:1;justify-content:center;padding:10px;border-color:rgba(234,179,8,.4);color:var(--ylw);background:rgba(234,179,8,.08);" onclick="mudaSt(${id},'pendente')">⏳ Pendente</button>
+      <button class="act-btn red" style="flex:1;justify-content:center;padding:10px;" onclick="mudaSt(${id},'recusado')">❌ Recusado</button>
+    </div>
+  `;
+  $('voImpr').onclick=()=>impOrc(o);
+  $('voWA').onclick=()=>abrirWA(o.wa,msgWAOrc(o));
+  $('voEM').onclick=()=>abrirEM(o.em,`Orçamento — ${o.cli}`,msgEMOrc(o));
+  openMo('moVerOrc');
+}
+
+function abrirMapa2(end){const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(end)}`;window.open(url,'_blank');}
+
+function mudaSt(id,st){
+  const o=D.orcs.find(x=>x.id===id);if(!o)return;
+  o.st=st;rOrcs();rHome();verOrc(id);rHist();
+  toast(`✅ Status: ${st}`,'var(--grn)');
+}
+function delOrc(id){
+  if(!confirm('Remover este orçamento?'))return;
+  D.orcs=D.orcs.filter(x=>x.id!==id);rOrcs();rHome();rHist();toast('🗑️ Removido.');
+}
+
+/* ── MSG ORC ── */
+function msgWAOrc(o){
+  if(!o)return'';
+  const p=D.perfil;
+  return`Olá, ${o.cli}! 👋\n\nSegue o orçamento de serviços elétricos:\n\n📋 *ORÇAMENTO DE SERVIÇOS*\n━━━━━━━━━━━━━━\n🔧 Serviço: ${o.srv}${o.desc?'\n📝 Detalhes: '+o.desc:''}${o.end?'\n📍 Local: '+o.end:''}\n📅 Emitido em: ${o.dtFmt}\n⏱️ Validade: ${o.vld} dias\n\n💰 *VALOR TOTAL: R$ ${fm(o.val)}*\n━━━━━━━━━━━━━━\n${p.pix?'💳 PIX: '+p.pix+'\n':''}\nQualquer dúvida, estou à disposição!\n\n⚡ *${p.nm}*\n📞 ${p.wa}`;
+}
+function msgEMOrc(o){
+  if(!o)return'';
+  const p=D.perfil;
+  return`Olá, ${o.cli}!\n\nConforme combinado, segue o orçamento detalhado:\n\nSERVIÇO: ${o.srv}${o.desc?'\nDESCRIÇÃO: '+o.desc:''}${o.end?'\nENDEREÇO: '+o.end:''}\nDATA: ${o.dtFmt}\nVALIDADE: ${o.vld} dias\n\nVALOR TOTAL: R$ ${fm(o.val)}${p.pix?'\nPIX: '+p.pix:''}\n\nQualquer dúvida, entre em contato.\n\n${p.nm}${p.wa?'\nWhatsApp: '+p.wa:''}${p.crea?'\n'+p.crea:''}`;
+}
+
+/* ── AGENDA ── */
+function salvarAg(env){
+  const cli=gv('aNm'),dt=gv('aDt'),hr=gv('aHr');
+  if(!cli){toast('⚠️ Informe o cliente!');return;}
+  if(!dt){toast('⚠️ Informe a data!');return;}
+  const a={id:Date.now(),cli,wa:gv('aWA'),em:gv('aEM'),dt,hr,end:gv('aEnd'),obs:gv('aObs'),val:parseFloat(gv('aVal'))||0,st:gv('aSts')||'confirmado',dtFmt:fd(dt)};
+  D.agenda.push(a);D.agenda.sort((a,b)=>a.dt.localeCompare(b.dt)||a.hr.localeCompare(b.hr));
+  addH({tipo:'ag',id:a.id,titulo:`Agenda — ${a.cli}`,sub:`${a.obs||a.st} · ${a.dtFmt} ${a.hr}`,val:a.val,dt:td()});
+  closeMo('moAg');limpAg();rAg();rHome();
+  if(env==='wa')delay(()=>abrirWA(a.wa,msgWAAg(a)));
+  else if(env==='em')delay(()=>abrirEM(a.em,`Confirmação de Agendamento — ${a.cli}`,msgEMAg(a)));
+  else toast(`📅 ${a.cli} agendado para ${fd(dt)} às ${hr}!`,'var(--grn)');
+}
+function limpAg(){['aNm','aWA','aEM','aDt','aEnd','aObs','aVal'].forEach(id=>$(id).value='');$('aHr').value='09:00';$('aSts').value='confirmado';}
+
+function rAg(){
+  const hj=td(),el=$('agList');
+  if(!D.agenda.length){el.innerHTML='<div class="empty" style="padding:36px 0"><div class="ei">📅</div><div class="et">Nenhum compromisso.<br><b>Toque em ＋ Agendar</b> para marcar.</div></div>';return;}
+  let html='';
+  const hjs=D.agenda.filter(a=>a.dt===hj);
+  const fut=D.agenda.filter(a=>a.dt>hj);
+  const pas=D.agenda.filter(a=>a.dt<hj);
+  if(hjs.length){html+=`<div class="daylbl" style="padding:13px 14px 5px">HOJE — ${new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long'})}</div>`;hjs.forEach(a=>html+=agItem(a,true));}
+  if(fut.length){let ld='';fut.forEach(a=>{if(a.dt!==ld){ld=a.dt;html+=`<div class="daylbl" style="padding:12px 14px 5px">${fdL(a.dt)}</div>`;}html+=agItem(a,false);});}
+  if(pas.length){html+=`<div class="daylbl" style="padding:12px 14px 5px;color:var(--red)">PASSADOS</div>`;pas.slice().reverse().forEach(a=>html+=agItem(a,false,true));}
+  html+='<div style="height:8px"></div>';
+  el.innerHTML=html;
+}
+
+function agItem(a,hj,lat){
+  const mapBtn=a.end?`<button class="act-btn orng" onclick="abrirMapa2('${a.end.replace(/'/g,'')}')">📍 Maps</button>`:'';
+  return`<div style="padding:0 14px"><div class="ait${hj?' tod':lat?' lat':''}">
+    <div style="text-align:center;min-width:46px;">
+      <div class="at-h">${a.hr}</div>
+      <div class="at-p">${a.dtFmt}</div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div class="ain">${a.cli}</div>
+      ${a.end?`<div class="aid">📍 ${a.end}</div>`:''}
+      ${a.obs?`<div class="aid">🔧 ${a.obs}</div>`:''}
+      <div class="aim">
+        <span class="bdg ${a.st==='confirmado'?'bg-g':'bg-y'}">${a.st}</span>
+        ${a.val?`<span class="bdg bg-b">R$ ${fm(a.val)}</span>`:''}
+      </div>
+      <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;">
+        ${mapBtn}
+        <button class="act-btn grn" onclick="abrirWA('${a.wa}',msgWAAg(D.agenda.find(x=>x.id==${a.id})))">📱 WhatsApp</button>
+        <button class="act-btn red" onclick="delAg(${a.id})">🗑️ Excluir</button>
+      </div>
+    </div>
+  </div></div>`;
+}
+function delAg(id){
+  if(!confirm('Excluir este agendamento?'))return;
+  D.agenda=D.agenda.filter(a=>a.id!==id);rAg();rHome();rHist();toast('🗑️ Agendamento excluído.');
+}
+
+function msgWAAg(a){
+  if(!a)return'';
+  const p=D.perfil;
+  return`Olá, ${a.cli}! 👋\n\n${a.st==='confirmado'?'✅ Seu agendamento está *CONFIRMADO*!':'⏳ Seu agendamento está *AGUARDANDO CONFIRMAÇÃO*.'}\n\n📅 *DETALHES DO AGENDAMENTO*\n━━━━━━━━━━━━━━\n🗓️ Data: ${a.dtFmt}\n🕐 Horário: ${a.hr}${a.end?'\n📍 Endereço: '+a.end:''}${a.obs?'\n🔧 Serviço: '+a.obs:''}${a.val?'\n💰 Valor: R$ '+fm(a.val):''}\n━━━━━━━━━━━━━━\n\nQualquer dúvida, estou à disposição!\n\n⚡ *${p.nm}*\n📞 ${p.wa}`;
+}
+function msgEMAg(a){
+  if(!a)return'';
+  const p=D.perfil;
+  return`Olá, ${a.cli}!\n\n${a.st==='confirmado'?'Seu agendamento está CONFIRMADO.':'Seu agendamento está AGUARDANDO CONFIRMAÇÃO.'}\n\nDATA: ${a.dtFmt}\nHORÁRIO: ${a.hr}${a.end?'\nENDEREÇO: '+a.end:''}${a.obs?'\nSERVIÇO: '+a.obs:''}${a.val?'\nVALOR: R$ '+fm(a.val):''}\n\nQualquer dúvida, entre em contato.\n\n${p.nm}${p.wa?'\nWhatsApp: '+p.wa:''}`;
+}
+
+/* ── MATERIAIS ── */
+function addMat(){
+  const n=gv('mNm'),q=parseFloat($('mQt').value)||1,pr=parseFloat($('mPr').value)||0;
+  if(!n){toast('⚠️ Informe o nome!');return;}
+  D.mats.push({id:Date.now(),n,q,pr});
+  addH({tipo:'mat',id:Date.now(),titulo:`Material — ${n}`,sub:`${q}× R$ ${fm(pr)}/un`,val:q*pr,dt:td()});
+  closeMo('moMat');$('mNm').value='';$('mQt').value='1';$('mPr').value='';
+  rMats();toast(`✅ ${n} adicionado!`,'var(--grn)');
+}
+function addMR(n,q,pr){D.mats.push({id:Date.now(),n,q,pr});rMats();toast(`✅ ${n} adicionado!`,'var(--grn)');}
+function delMat(id){D.mats=D.mats.filter(m=>m.id!==id);rMats();toast('🗑️ Removido.');}
+
+function rMats(){
+  const el=$('matList');
+  if(!D.mats.length){el.innerHTML='<div class="empty" style="padding:16px 0"><div class="et">Nenhum material adicionado.</div></div>';$('matTB').style.display='none';$('matActs').style.display='none';return;}
+  let tot=0;
+  el.innerHTML=D.mats.map(m=>{const s=m.q*m.pr;tot+=s;return`<div class="mr"><div class="mr-n">${m.n}</div><div class="mr-q">${m.q}×</div><div class="mr-p">R$ ${fm(s)}</div><div class="mr-d" onclick="delMat(${m.id})">🗑</div></div>`;}).join('');
+  $('matTV').textContent=`R$ ${fm(tot)}`;
+  $('matTB').style.display='';
+  $('matActs').style.display='grid';
+}
+
+function impMat(){
+  if(!D.mats.length){toast('⚠️ Nenhum material!');return;}
+  const p=D.perfil;let tot=0;
+  const linhas=D.mats.map(m=>{const s=m.q*m.pr;tot+=s;return`<div class="prow"><span>• ${m.n} (${m.q}×)</span><b>R$ ${fm(s)}</b></div>`;}).join('');
+  const html=`
+    <div class="ph">
+      <div style="display:flex;align-items:center">${logoHtml(p)}
+        <div class="ph-left"><h1>${p.nm}</h1><p>Lista de Materiais</p>${p.wa?`<p>📞 ${p.wa}</p>`:''}</div>
+      </div>
+      <div class="ph-right"><div class="tipo">MATERIAIS</div><div style="font-size:14px;color:#777">${new Date().toLocaleDateString('pt-BR')}</div></div>
+    </div>
+    <div class="psec">ITENS DA LISTA</div>
+    ${linhas}
+    <div class="ptot"><span class="tl">TOTAL</span><span class="tv">R$ ${fm(tot)}</span></div>
+    <div class="pfoot">Meu Ajudante — ${p.nm}</div>`;
+  abrirDoc('Lista de Materiais', html);
+  toast('📄 Lista aberta em nova aba!','var(--acc)');
+}
+
+function waListaMat(){
+  if(!D.mats.length){toast('⚠️ Nenhum material!');return;}
+  let tot=0;
+  const lin=D.mats.map(m=>{const s=m.q*m.pr;tot+=s;return`• ${m.n}: ${m.q}× = R$ ${fm(s)}`;}).join('\n');
+  abrirWA('',`📦 *LISTA DE MATERIAIS*\n━━━━━━━━━━━━━━\n${lin}\n━━━━━━━━━━━━━━\n💰 *TOTAL: R$ ${fm(tot)}*\n\n⚡ ${D.perfil.nm}`);
+}
+
+/* ── CALCULADORA ── */
+function calcP(){
+  const tp=gv('cTp'),h=parseFloat($('cH').value)||0,aj=parseInt($('cAj').value)||0;
+  const mt=parseFloat($('cMt').value)||0,km=parseFloat($('cKm').value)||0,lc=parseInt($('cLr').value)||30;
+  const vh=D.perfil.h||80,vk=D.perfil.km||1.20;
+  if(!tp||!h){$('calcBox').style.display='none';return;}
+  const mdo=h*vh*(1+aj*0.7),desl=km*vk*2,base=mdo+mt+desl,enc=base*0.1,sub=base+enc,lv=sub*(lc/100),tot=sub+lv;
+  _cv=tot;
+  $('calcV').textContent=`R$ ${fm(tot)}`;
+  $('calcD').innerHTML=`
+    <div class="crl"><span>Mão de obra (${h}h × R$${vh})</span><b>R$ ${fm(mdo)}</b></div>
+    ${aj?`<div class="crl"><span>+${aj} ajudante(s)</span><b>incluso</b></div>`:''}
+    <div class="crl"><span>Materiais</span><b>R$ ${fm(mt)}</b></div>
+    <div class="crl"><span>Deslocamento (${km}km)</span><b>R$ ${fm(desl)}</b></div>
+    <div class="crl"><span>Encargos/imprevistos (10%)</span><b>R$ ${fm(enc)}</b></div>
+    <div class="crl" style="border-top:1px solid var(--bd);padding-top:5px;margin-top:3px;color:var(--acc);font-weight:700"><span>Lucro (${lc}%)</span><b>R$ ${fm(lv)}</b></div>
+  `;
+  $('calcBox').style.display='block';
+}
+function calcParaOrc(){$('oVal').value=_cv.toFixed(2);nav('orcamentos');delay(()=>openMo('moOrc'));toast('💰 Valor importado!','var(--acc)');}
+
+/* ── RECIBO ── */
+function abrirRecibo(){$('rDt').value=td();openMo('moRec');}
+
+function impRecibo(){
+  const cli=gv('rNm'),val=parseFloat(gv('rVal'))||0,dt=gv('rDt'),srv=gv('rSrv'),pg=gv('rPg');
+  if(!cli){toast('⚠️ Informe o cliente!');return;}
+  if(!val){toast('⚠️ Informe o valor!');return;}
+  if(!srv){toast('⚠️ Informe o serviço realizado!');return;}
+  const p=D.perfil;
+  const rec={id:Date.now(),cli,wa:gv('rWA'),em:gv('rEM'),val,dt,srv,pg,dtFmt:fd(dt)};
+  D.recibos.push(rec);
+  addH({tipo:'rec',id:rec.id,titulo:`Recibo — ${cli}`,sub:`${srv} · ${fd(dt)}`,val,dt:td()});
+  const html=`
+    <div class="ph">
+      <div style="display:flex;align-items:center">${logoHtml(p)}
+        <div class="ph-left"><h1>${p.nm}</h1><p>Serviços Elétricos Profissionais</p>${p.wa?`<p>📞 ${p.wa}</p>`:''}${p.crea?`<p>${p.crea}</p>`:''}</div>
+      </div>
+      <div class="ph-right"><div class="tipo">RECIBO</div><div class="pval">R$ ${fm(val)}</div><p>Emitido em ${fd(dt)}</p></div>
+    </div>
+    <div class="psec">DADOS DO RECIBO</div>
+    <div class="prow"><span>Recebi de:</span><b>${cli}</b></div>
+    <div class="prow"><span>Referente a:</span><b>${srv}</b></div>
+    <div class="prow"><span>Forma de pagamento:</span><b>${pg}</b></div>
+    <div class="prow"><span>Data:</span><b>${fd(dt)}</b></div>
+    ${p.pix?`<div class="prow"><span>Chave PIX:</span><b>${p.pix}</b></div>`:''}
+    <div class="ptot"><span class="tl">TOTAL RECEBIDO</span><span class="tv">R$ ${fm(val)}</span></div>
+    <div class="passin">
+      <div><strong>${p.nm}</strong>Prestador de serviços</div>
+      <div><strong>${cli}</strong>Cliente</div>
+    </div>
+    <div class="pfoot">Meu Ajudante — Serviços Elétricos Profissionais · ${p.nm}</div>`;
+  closeMo('moRec');
+  abrirDoc(`Recibo — ${cli}`, html);
+  rHome();
+  toast('📄 Recibo aberto em nova aba!','var(--acc)');
+}
+
+function waRecibo(){
+  const cli=gv('rNm'),val=parseFloat(gv('rVal'))||0,srv=gv('rSrv'),pg=gv('rPg'),wa=gv('rWA'),dt=gv('rDt');
+  if(!cli){toast('⚠️ Informe o cliente!');return;}
+  // salva também
+  const p=D.perfil;
+  const rec={id:Date.now(),cli,wa,val,dt,srv,pg,dtFmt:fd(dt)};
+  D.recibos.push(rec);
+  addH({tipo:'rec',id:rec.id,titulo:`Recibo — ${cli}`,sub:`${srv||'Serviço'} · ${fd(dt)}`,val,dt:td()});
+  const msg=`Olá, ${cli}! 👋\n\n🧾 *RECIBO DE SERVIÇO*\n━━━━━━━━━━━━━━\n🔧 Serviço: ${srv||'Serviços elétricos'}\n💰 *Valor: R$ ${fm(val)}*\n💳 Pagamento: ${pg}\n📅 Data: ${fd(dt)}\n━━━━━━━━━━━━━━\n\nObrigado pela preferência! 🙏\n\n⚡ *${p.nm}*\n📞 ${p.wa}`;
+  closeMo('moRec');
+  delay(()=>{abrirWA(wa,msg);rHome();});
+}
+
+function emRecibo(){
+  const cli=gv('rNm'),val=parseFloat(gv('rVal'))||0,srv=gv('rSrv'),pg=gv('rPg'),em=gv('rEM'),dt=gv('rDt');
+  if(!cli){toast('⚠️ Informe o cliente!');return;}
+  const p=D.perfil;
+  const rec={id:Date.now(),cli,em,val,dt,srv,pg,dtFmt:fd(dt)};
+  D.recibos.push(rec);
+  addH({tipo:'rec',id:rec.id,titulo:`Recibo — ${cli}`,sub:`${srv||'Serviço'} · ${fd(dt)}`,val,dt:td()});
+  const msg=`Olá, ${cli}!\n\nSegue o recibo pelo serviço realizado:\n\nSERVIÇO: ${srv||'Serviços elétricos'}\nVALOR: R$ ${fm(val)}\nPAGAMENTO: ${pg}\nDATA: ${fd(dt)}${p.pix?'\nPIX: '+p.pix:''}\n\nObrigado pela preferência!\n\n${p.nm}${p.wa?'\nWhatsApp: '+p.wa:''}`;
+  closeMo('moRec');
+  delay(()=>{abrirEM(em,`Recibo — ${cli}`,msg);rHome();});
+}
+
+/* ── IMPRIMIR ORC ── */
+function impOrc(o){
+  const p=D.perfil;
+  let matH='', matTot=0;
+  if(D.mats.length){
+    D.mats.forEach(m=>{const s=m.q*m.pr;matTot+=s;
+      matH+=`<div class="c-row"><span>${m.n} (${m.q}×)</span><span>R$ ${fm(s)}</span></div>`;
+    });
+  }
+
+  const cupomCSS = `
+    <style>
+      @page { size: 80mm auto; margin: 0; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      body {
+        font-family: 'Courier New', Courier, monospace;
+        background: #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 10px 40px;
+      }
+      .print-bar {
+        width: 80mm;
+        background: #f5a720;
+        color: #fff;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 7px;
+        margin-bottom: 12px;
+        font-family: Arial, sans-serif;
+      }
+      .print-bar span { font-size: 13px; font-weight: 700; }
+      .print-bar button {
+        background: #fff; color: #e8841a; border: none;
+        padding: 7px 14px; border-radius: 6px;
+        font-size: 13px; font-weight: 700; cursor: pointer;
+      }
+      .cupom {
+        width: 80mm;
+        background: #fff;
+        padding: 16px 14px 20px;
+        border-radius: 4px;
+        box-shadow: 0 2px 12px rgba(0,0,0,.15);
+        /* bordas serrilhadas topo/base */
+        border-top: 2px dashed #ddd;
+        border-bottom: 2px dashed #ddd;
+      }
+      /* cabeçalho */
+      .c-head { text-align: center; padding-bottom: 10px; border-bottom: 1px dashed #ccc; margin-bottom: 10px; }
+      .c-logo { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; border: 2px solid #f5a720; margin-bottom: 6px; }
+      .c-emoji { font-size: 36px; display: block; margin-bottom: 4px; }
+      .c-empresa { font-size: 14px; font-weight: 900; font-family: Arial, sans-serif; color: #111; letter-spacing: .5px; }
+      .c-sub { font-size: 10px; color: #888; margin-top: 2px; }
+      .c-phone { font-size: 11px; color: #555; margin-top: 3px; }
+      /* tipo */
+      .c-tipo {
+        text-align: center; font-size: 13px; font-weight: 700;
+        letter-spacing: 3px; color: #f5a720;
+        text-transform: uppercase;
+        margin: 10px 0 4px;
+        font-family: Arial, sans-serif;
+      }
+      .c-num { text-align: center; font-size: 10px; color: #aaa; margin-bottom: 10px; }
+      /* seções */
+      .c-sec {
+        font-size: 9px; font-weight: 700; letter-spacing: 2px;
+        text-transform: uppercase; color: #aaa;
+        margin: 10px 0 5px;
+        font-family: Arial, sans-serif;
+      }
+      .c-row {
+        display: flex; justify-content: space-between;
+        font-size: 11px; color: #333;
+        padding: 3px 0;
+        border-bottom: 1px dotted #eee;
+      }
+      .c-row span:first-child { flex: 1; padding-right: 6px; }
+      .c-row span:last-child { white-space: nowrap; font-weight: 700; }
+      .c-row.bold { font-weight: 700; color: #111; }
+      /* desc */
+      .c-desc { font-size: 10px; color: #666; margin: 4px 0 6px; line-height: 1.4; }
+      /* total */
+      .c-total {
+        margin-top: 12px;
+        border-top: 2px solid #111;
+        border-bottom: 2px solid #111;
+        padding: 8px 0;
+        display: flex; justify-content: space-between; align-items: center;
+      }
+      .c-total .lbl { font-size: 11px; font-weight: 700; color: #111; text-transform: uppercase; letter-spacing: 1px; }
+      .c-total .val { font-size: 22px; font-weight: 900; color: #f5a720; font-family: Arial, sans-serif; }
+      /* pix */
+      .c-pix {
+        margin-top: 9px; text-align: center;
+        font-size: 10px; color: #555;
+        border: 1px dashed #f5a720;
+        border-radius: 5px; padding: 6px;
+      }
+      .c-pix b { color: #111; }
+      /* validade */
+      .c-valid { text-align: center; font-size: 10px; color: #999; margin-top: 8px; }
+      /* assinatura */
+      .c-assin {
+        margin-top: 14px; padding-top: 10px;
+        border-top: 1px dashed #ccc;
+        display: flex; justify-content: space-around;
+      }
+      .c-assin div { text-align: center; font-size: 9px; color: #999; }
+      .c-assin div .linha { border-top: 1px solid #bbb; padding-top: 4px; margin-top: 18px; width: 70px; }
+      /* rodapé */
+      .c-foot {
+        text-align: center; font-size: 9px; color: #ccc;
+        margin-top: 12px; padding-top: 8px;
+        border-top: 1px dashed #eee;
+        letter-spacing: .3px;
+      }
+      @media print {
+        @page { size: 80mm auto; margin: 4mm; }
+        .print-bar { display: none !important; }
+        body { background: #fff; padding: 0; margin: 0; display: block; }
+        .cupom { box-shadow: none; border: none; width: 100%; border-radius: 0; }
+      }
+    </style>
+  `;
+
+  const logoTag = p.logo
+    ? `<img src="${p.logo}" class="c-logo">`
+    : `<span class="c-emoji">⚡</span>`;
+
+  const num = String(o.id).slice(-6);
+
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Orçamento — ${o.cli}</title>
+    ${cupomCSS}
+  </head><body>
+
+  <div class="print-bar">
+    <span>🧾 Orçamento — ${o.cli}</span>
+    <button onclick="window.print()">🖨️ Imprimir / PDF</button>
+  </div>
+
+  <div style="width:80mm;font-size:10px;color:#999;text-align:center;margin-bottom:10px;font-family:Arial,sans-serif;">
+    💡 Para salvar como PDF: clique em Imprimir → Destino → Salvar como PDF
+  </div>
+
+  <div class="cupom">
+
+    <!-- CABEÇALHO -->
+    <div class="c-head">
+      ${logoTag}
+      <div class="c-empresa">${p.nm}</div>
+      <div class="c-sub">Serviços Elétricos Profissionais</div>
+      ${p.wa ? `<div class="c-phone">📞 ${p.wa}</div>` : ''}
+      ${p.crea ? `<div class="c-phone">${p.crea}</div>` : ''}
+    </div>
+
+    <div class="c-tipo">─── Orçamento ───</div>
+    <div class="c-num">Nº ${num} · Emitido em ${o.dtFmt}</div>
+
+    <!-- CLIENTE -->
+    <div class="c-sec">Cliente</div>
+    <div class="c-row"><span>Nome</span><span>${o.cli}</span></div>
+    ${o.end ? `<div class="c-row"><span>Endereço</span><span>${o.end}</span></div>` : ''}
+    ${o.wa ? `<div class="c-row"><span>WhatsApp</span><span>${o.wa}</span></div>` : ''}
+
+    <!-- SERVIÇO -->
+    <div class="c-sec">Serviço</div>
+    <div class="c-row bold"><span>${o.srv}</span></div>
+    ${o.desc ? `<div class="c-desc">${o.desc}</div>` : ''}
+
+    <!-- MATERIAIS -->
+    ${matH ? `<div class="c-sec">Materiais</div>${matH}<div class="c-row bold"><span>Subtotal materiais</span><span>R$ ${fm(matTot)}</span></div>` : ''}
+
+    <!-- TOTAL -->
+    <div class="c-total">
+      <span class="lbl">Total</span>
+      <span class="val">R$ ${fm(o.val)}</span>
+    </div>
+
+    <!-- PIX -->
+    ${p.pix ? `<div class="c-pix">💳 PIX: <b>${p.pix}</b></div>` : ''}
+
+    <!-- VALIDADE -->
+    <div class="c-valid">⏱️ Válido por ${o.vld} dias a partir de ${o.dtFmt}</div>
+
+    <!-- ASSINATURA -->
+    <div class="c-assin">
+      <div><div class="linha"></div>${p.nm}<br>Prestador</div>
+      <div><div class="linha"></div>${o.cli}<br>Cliente</div>
+    </div>
+
+    <div class="c-foot">Meu Ajudante ⚡ — www.meuajudante.app</div>
+
+  </div>
+  </body></html>`;
+
+  closeMo('moVerOrc');
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const w = window.open(url, '_blank');
+  if(!w){ window.open('data:text/html;charset=utf-8,'+encodeURIComponent(html),'_blank'); }
+  toast('🧾 Cupom de orçamento aberto!','var(--acc)');
+}
+
+
+/* ── ABRIR DOCUMENTO EM NOVA ABA ── */
+function abrirDoc(titulo, htmlBody) {
+  const css = `
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:Arial,sans-serif;background:#f4f4f4;padding:20px;}
+    .doc{background:#fff;max-width:700px;margin:0 auto;padding:32px 36px;border-radius:8px;box-shadow:0 2px 16px rgba(0,0,0,.12);}
+    .print-bar{background:#f5a720;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;max-width:700px;margin:0 auto 16px;border-radius:8px;font-family:Arial,sans-serif;}
+    .print-bar span{font-size:15px;font-weight:700;}
+    .print-bar button{background:#fff;color:#e8841a;border:none;padding:9px 22px;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer;}
+    .ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #f5a720;padding-bottom:14px;margin-bottom:14px;}
+    .ph-left h1{font-size:22px;font-weight:800;color:#111;margin-bottom:3px;}
+    .ph-left p{font-size:12px;color:#555;margin-top:2px;}
+    .ph-right{text-align:right;}
+    .tipo{font-size:11px;font-weight:700;letter-spacing:1px;color:#aaa;margin-bottom:4px;text-transform:uppercase;}
+    .pval{font-size:28px;font-weight:900;color:#f5a720;}
+    .ph-right p{font-size:12px;color:#777;margin-top:2px;}
+    .psec{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#aaa;margin:14px 0 6px;}
+    .prow{display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f0f0;gap:12px;}
+    .prow span:first-child{color:#777;flex-shrink:0;}
+    .prow b{color:#111;text-align:right;}
+    .ptot{display:flex;justify-content:space-between;align-items:center;background:#f5a720;color:#fff;padding:13px 17px;border-radius:9px;margin-top:16px;}
+    .ptot .tl{font-size:15px;font-weight:700;}
+    .ptot .tv{font-size:24px;font-weight:900;}
+    .passin{display:flex;justify-content:space-around;margin-top:32px;padding-top:12px;border-top:1px solid #eee;}
+    .passin div{text-align:center;font-size:12px;color:#777;min-width:160px;}
+    .passin div strong{display:block;color:#111;margin-bottom:18px;font-size:13px;border-bottom:1px solid #bbb;padding-bottom:4px;}
+    .pfoot{text-align:center;font-size:11px;color:#bbb;margin-top:18px;padding-top:10px;border-top:1px solid #eee;}
+    .plogo{width:56px;height:56px;border-radius:8px;object-fit:cover;margin-right:12px;border:2px solid #f5a720;vertical-align:middle;}
+    .pix-box{margin-top:10px;padding:10px 13px;background:#fffbf0;border-radius:7px;font-size:13px;color:#666;border:1px solid #f5e0a0;}
+    @media print{.print-bar{display:none!important;}body{background:#fff;padding:0;}
+      .doc{box-shadow:none;border-radius:0;padding:20px 24px;max-width:100%;}}
+  </style>
+`;
+  const full = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>${titulo}</title>${css}</head><body>
+  <div class="print-bar">
+    <span>📄 ${titulo}</span>
+    <button onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+  <div class="doc">${htmlBody}</div>
+  </body></html>`;
+  const blob = new Blob([full], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const w = window.open(url, '_blank');
+  if(!w) {
+    // fallback: data URI
+    const uri = 'data:text/html;charset=utf-8,' + encodeURIComponent(full);
+    window.open(uri, '_blank');
+  }
+}
+
+
+function logoHtml(p) {
+  return p.logo ? `<img src="${p.logo}" class="plogo">` : '<span style="font-size:38px;margin-right:12px;vertical-align:middle">⚡</span>';
+}
+
+/* ── WHATSAPP ── */
+function abrirWA(num,msg){
+  $('waNum').value=num||'';
+  $('waTxt').value=msg;
+  $('waPrev').textContent=msg;
+  openMo('moWA');
+}
+function prevWA(){$('waPrev').textContent=$('waTxt').value;}
+function enviarWA(){
+  let num=limNum($('waNum').value);
+  const msg=$('waTxt').value;
+  if(!num){toast('⚠️ Informe o número do WhatsApp!');return;}
+  if(num.length<=11&&!num.startsWith('55'))num='55'+num;
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`,'_blank');
+  closeMo('moWA');
+  toast('📱 WhatsApp aberto com a mensagem!','var(--grn)');
+}
+
+/* ── E-MAIL ── */
+function abrirEM(addr,subj,body){
+  $('emAddr').value=addr||'';
+  $('emSub').value=subj||'';
+  $('emTxt').value=body;
+  $('emPrev').textContent=body;
+  openMo('moEM');
+}
+function prevEM(){$('emPrev').textContent=$('emTxt').value;}
+function enviarEM(){
+  const addr=$('emAddr').value,subj=$('emSub').value,body=$('emTxt').value;
+  if(!addr){toast('⚠️ Informe o e-mail do cliente!');return;}
+  window.location.href=`mailto:${addr}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  closeMo('moEM');
+  toast('📧 App de e-mail aberto!','var(--blu)');
+}
+
+/* ── HISTÓRICO ── */
+function rHist(){
+  const el=$('histList');
+  if(!D.hist.length){el.innerHTML='<div class="empty"><div class="ei">📊</div><div class="et">Nenhuma movimentação ainda.<br>Orçamentos, agendamentos e recibos<br>aparecem aqui automaticamente.</div></div>';return;}
+  const cor={orc:'var(--blu)',ag:'var(--grn)',rec:'var(--ylw)',mat:'var(--t2)'};
+  const lab={orc:'Orçamento',ag:'Agenda',rec:'Recibo',mat:'Material'};
+  el.innerHTML=D.hist.map(h=>`
+    <div class="hi ${h.tipo}">
+      <div class="hi-row">
+        <div>
+          <div class="hi-tp" style="color:${cor[h.tipo]||'var(--t3)'}">${lab[h.tipo]||h.tipo}</div>
+          <div class="hi-nm">${h.titulo}</div>
+          <div class="hi-sb">${h.sub||''}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          ${h.val?`<div class="hi-vl">R$ ${fm(h.val)}</div>`:''}
+          <div class="hi-dt">${fd(h.dt)}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function filtHist(tp,el){
+  document.querySelectorAll('#histChips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.hi').forEach(c=>{c.style.display=(tp==='todos'||c.classList.contains(tp))?'':'none';});
+}
+
+/* ── PERFIL ── */
+function salvarPerfil(){
+  D.perfil.nm=gv('pNm')||D.perfil.nm;D.perfil.doc=gv('pDoc');D.perfil.crea=gv('pCrea');
+  D.perfil.wa=gv('pWA')||D.perfil.wa;D.perfil.em=gv('pEM')||D.perfil.em;
+  D.perfil.h=parseFloat($('pH').value)||80;D.perfil.km=parseFloat($('pKm').value)||1.20;
+  D.perfil.pix=gv('pPix');
+  closeMo('moPerfil');rHome();toast('✅ Perfil salvo com sucesso!','var(--grn)');
+}
+function carregarLogo(e){
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>2*1024*1024){toast('⚠️ Imagem muito grande! Máx. 2MB.');return;}
+  const r=new FileReader();
+  r.onload=ev=>{
+    D.perfil.logo=ev.target.result;
+    $('luaBody').innerHTML=`<img src="${ev.target.result}" class="lp"><div style="font-size:13px;color:var(--grn);font-weight:700">✅ Logo carregada!</div><div style="font-size:11px;color:var(--t3);margin-top:2px">Toque para trocar</div>`;
+    $('topLogo').innerHTML=`<img src="${ev.target.result}">`;
+    toast('✅ Logo carregada!','var(--grn)');
+  };
+  r.readAsDataURL(f);
+}
+
+/* ── INIT ── */
+$('aDt').value=td();
+$('rDt').value=td();
+rHome();
+</script>
+</body>
+</html>
